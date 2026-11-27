@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body {
+             height: 100vh;
+             width : 100vh;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             flex-wrap: wrap;
+            
+        }
+
+        form input {
+            padding: 10px;
+            margin: 10px;
+            align-items: center;
+            justify-content: center;
+            border: auto;
+            background-color: wheat;
+            color: black;
+
+        }
+
+        form{
+            background-color: skyblue;
+            height: 50vh;
+            width: 50vh;
+            align-items: center;
+            justify-content: center;   
+            text-align: center;         
+        }
+
+        form button{
+            height: 40px;
+            width: 90px;
+            margin : 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+
+
+
+    </style>
+</head>
+<body>
+    
+  
+    <form action="">
+         <h1>LOGIN HERE</h1>
+        <input type="email" id="email" placeholder="Enter your Email " autocomplete="username">
+        <br>
+        <input type="password"  id="password" placeholder="Enter your password" autocomplete="current-password">
+        <br>
+        <button type= "button" id="login">login</button>
+        <p>Dont Have an Account <a href="./Signup.html" target="_self">signup</a></p>
+    </form> 
+
+    <script>
+         let a = document.getElementById('login')
+
+a.addEventListener('click', () => {
+
+    let email = document.getElementById('email').value
+    let password = document.getElementById('password').value
+
+    let userEmail = sessionStorage.getItem('email')
+    let userPassword = sessionStorage.getItem('password')
+
+    if (email === userEmail && password === userPassword) {
+
+        alert("Login successful")
+
+        window.location.href = './index.html'
+
+    } else {
+        alert("Invalid email or password")
+    }
+
+})
+    </script>
+
+
+    
+</body>
+</html>   

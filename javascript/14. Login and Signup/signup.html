@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            height: 100vh;
+            width : 100vh;
+
+        }
+
+        
+        form{
+            height:300px;
+            width: 300px;
+            background: black;
+            text-align: center;
+            color: wheat;
+        }
+        form input {
+            margin : 5px;
+            padding: 10px;
+            border: 2px;
+            text-align: center;
+            border-bottom:1px ;
+            color: black;
+            
+        }
+
+        form button{
+            margin: 5px;
+            padding: 5px;
+            text-align: center;
+            height: 50;
+            width: 50px;
+            background-color: blanchedalmond;
+        }
+
+
+    </style>
+</head>
+<body>
+    <form action="">
+        <h1> SIGNUP HERE</h1> 
+        <input type="text" id="name" placeholder="Enter your Name">
+        <br>
+        <input type="email" id="email" placeholder="Enter your Email" autocomplete="email">
+        <br>
+        <input type="password"  id="password" placeholder="Enter your password" autocomplete="current-password">
+        <br>
+        <button type="button" id="signup">signup</button>
+
+        <p>Already have an account <a href="./login.html" target="_self">Login</a></p>
+    </form>
+     
+
+    <script>
+         let a = document.getElementById('signup')
+
+a.addEventListener('click', () => {
+
+    let name = document.getElementById('name').value
+    let email = document.getElementById('email').value
+    let password = document.getElementById('password').value
+
+    if (name === "" || email === "" || password === "") {
+        alert("Please fill all fields")
+        return
+    }
+
+    sessionStorage.setItem('name', name)
+    sessionStorage.setItem('email', email)
+    sessionStorage.setItem('password', password)
+
+    alert("Signup successful")
+
+    window.location.href = './login.html'
+})
+    
+    </script>
+
+</body>
+</html>
