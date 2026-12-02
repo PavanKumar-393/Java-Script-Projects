@@ -23,3 +23,26 @@ function preparefood (){
 preparefood().then ((value)=>{
  console.log(value)
 })
+
+
+
+function gotoschool(){
+    let school= true;
+    return new promise((reject,resolve)=>{
+        setTimeout(()=>{
+         if (school) {
+            resolve('got to school')
+
+         }else {
+            reject("failed")
+         }
+        },3000)
+
+    })
+    
+}
+
+gotoschool().then((value)=>{
+    console.log(value)
+
+})
